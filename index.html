@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>health-tracker · sonno e allenamenti dal Fitbit a Notion</title>
-  <meta name="description" content="Progetto personale: dati di sonno e allenamenti dalla Google Health API a un habit tracker su Notion e a un foglio Google, in automatico ogni mattina.">
+  <title>health-tracker · sleep and workouts from Fitbit to Notion</title>
+  <meta name="description" content="Personal project: sleep and workout data from the Google Health API to a Notion habit tracker and a Google Sheet, automatically every day.">
   <style>
     :root { --ink: #1d232b; --muted: #5b6573; --line: #e3e7ec; --accent: #2f6f5e; --bg: #fbfbf9; }
     * { box-sizing: border-box; }
@@ -28,39 +28,39 @@
 <body>
 <main>
   <header>
-    <p class="kicker">Progetto personale · data engineering</p>
+    <p class="kicker">Personal project · data engineering</p>
     <h1>health-tracker</h1>
-    <p class="lead">Ogni mattina scarica i miei dati di sonno e allenamenti dal Fitbit, calcola le abitudini della giornata e le spunta da solo in un habit tracker su Notion, tenendo lo storico in un foglio Google.</p>
+    <p class="lead">Every day it downloads my sleep and workout data from my Fitbit, works out the day's habits and ticks them by itself in a Notion habit tracker, keeping the history in a Google Sheet.</p>
   </header>
 
-  <div class="flow" aria-label="Flusso dei dati">
-    <div><b>Fitbit</b>sincronizzato con l'app Google Health</div>
-    <div><b>Google Health API</b>sola lettura</div>
-    <div><b>GitHub Actions</b>calcolo giornaliero</div>
-    <div><b>Notion + Sheets</b>abitudini e storico</div>
+  <div class="flow" aria-label="Data flow">
+    <div><b>Fitbit</b>synced with the Google Health app</div>
+    <div><b>Google Health API</b>read-only</div>
+    <div><b>GitHub Actions</b>daily computation</div>
+    <div><b>Notion + Sheets</b>habits and history</div>
   </div>
 
-  <h2>Cosa fa</h2>
+  <h2>What it does</h2>
   <ul>
-    <li><b>Abitudini del sonno</b>: almeno 7h30 di sonno, a letto entro l'01:00, sveglia regolare rispetto alla mediana degli ultimi 14 giorni.</li>
-    <li><b>Allenamenti</b>: rugby, corsa, nuoto e palestra, sommando le sessioni della giornata e usando durata o minuti in zona cardio.</li>
-    <li><b>Punteggio del sonno</b>: il punteggio dell'app Fitbit non è disponibile nella API, quindi un modello proprio ne ricostruisce la struttura (durata, fasi, irrequietezza, risvegli) ed è tarato sui punteggi dell'app con i minimi quadrati non negativi. Errore medio di circa 2 punti su notti mai viste.</li>
-    <li><b>Correzioni</b>: se il Fitbit classifica male un allenamento, lo si corregge nell'app Google Health e la modifica arriva da sola su Notion e sul foglio.</li>
+    <li><b>Sleep habits</b>: at least 7h30 of sleep, in bed by 01:00, a regular wake-up time compared with the median of the previous 14 days.</li>
+    <li><b>Workouts</b>: rugby, running, swimming and gym, adding up the day's sessions and using either duration or active zone minutes.</li>
+    <li><b>Sleep score</b>: the Fitbit app's score is not available in the API, so a model of its own rebuilds its structure (duration, stages, restlessness, awakenings) and is calibrated on the app's scores with non-negative least squares. Mean error of about 2 points on unseen nights.</li>
+    <li><b>Corrections</b>: if the Fitbit misclassifies a workout, it is corrected in the Google Health app and the change reaches Notion and the Sheet by itself.</li>
   </ul>
 
-  <h2>Come è fatto</h2>
+  <h2>How it is built</h2>
   <ul>
-    <li>Python, gestito con <code>uv</code>; client REST per Google Health API, Notion API e Google Sheets API, con paginazione e retry con backoff esponenziale.</li>
-    <li>Scritture idempotenti: si aggiorna solo ciò che è cambiato.</li>
-    <li>Automazione giornaliera con GitHub Actions; chiavi nei GitHub Secrets; log senza dati personali.</li>
-    <li>Oltre 70 test automatici su dati sintetici, eseguiti a ogni modifica.</li>
+    <li>Python, managed with <code>uv</code>; REST clients for the Google Health API, Notion API and Google Sheets API, with pagination and retries with exponential backoff.</li>
+    <li>Idempotent writes: only what changed gets updated.</li>
+    <li>Daily automation with GitHub Actions; keys in GitHub Secrets; logs without personal data.</li>
+    <li>75+ automated tests on synthetic data, run on every change.</li>
   </ul>
 
   <h2>Privacy</h2>
-  <p>È un'applicazione per uso personale: legge solo i dati dell'account del suo autore, in sola lettura, e non li condivide con nessuno. I dettagli sono nell'<a href="privacy.html">informativa privacy</a>.</p>
+  <p>This is a personal-use application: it reads only its author's account data, read-only, and shares it with no one. Details are in the <a href="privacy.html">privacy policy</a>.</p>
 
   <footer>
-    Realizzato da <a href="https://github.com/Mitch1m">Mitch1m</a> · <a href="privacy.html">Informativa privacy</a>
+    Made by <a href="https://github.com/Mitch1m">Mitch1m</a> · <a href="privacy.html">Privacy policy</a>
   </footer>
 </main>
 </body>
