@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>health-tracker · sonno e allenamenti dal Fitbit a Notion</title>
+  <meta name="description" content="Progetto personale: dati di sonno e allenamenti dalla Google Health API a un habit tracker su Notion e a un foglio Google, in automatico ogni mattina.">
+  <style>
+    :root { --ink: #1d232b; --muted: #5b6573; --line: #e3e7ec; --accent: #2f6f5e; --bg: #fbfbf9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+    main { max-width: 760px; margin: 0 auto; padding: 56px 24px 72px; }
+    header p.kicker { margin: 0 0 8px; color: var(--accent); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 16px; letter-spacing: -.01em; }
+    h2 { font-size: 21px; margin: 44px 0 12px; }
+    p.lead { font-size: 19px; color: var(--muted); margin: 0; }
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 36px 0 8px; }
+    .flow div { border: 1px solid var(--line); border-radius: 10px; padding: 14px 12px; background: #fff; font-size: 14px; }
+    .flow b { display: block; font-size: 15px; margin-bottom: 2px; }
+    ul { padding-left: 20px; }
+    li { margin: 6px 0; }
+    code { font: 14px ui-monospace, SFMono-Regular, Consolas, monospace; background: #eef1f3; padding: 1px 5px; border-radius: 4px; }
+    a { color: var(--accent); }
+    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+    @media (max-width: 620px) { .flow { grid-template-columns: 1fr 1fr; } h1 { font-size: 30px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">Progetto personale · data engineering</p>
+    <h1>health-tracker</h1>
+    <p class="lead">Ogni mattina scarica i miei dati di sonno e allenamenti dal Fitbit, calcola le abitudini della giornata e le spunta da solo in un habit tracker su Notion, tenendo lo storico in un foglio Google.</p>
+  </header>
+
+  <div class="flow" aria-label="Flusso dei dati">
+    <div><b>Fitbit</b>sincronizzato con l'app Google Health</div>
+    <div><b>Google Health API</b>sola lettura</div>
+    <div><b>GitHub Actions</b>calcolo giornaliero</div>
+    <div><b>Notion + Sheets</b>abitudini e storico</div>
+  </div>
+
+  <h2>Cosa fa</h2>
+  <ul>
+    <li><b>Abitudini del sonno</b>: almeno 7h30 di sonno, a letto entro l'01:00, sveglia regolare rispetto alla mediana degli ultimi 14 giorni.</li>
+    <li><b>Allenamenti</b>: rugby, corsa, nuoto e palestra, sommando le sessioni della giornata e usando durata o minuti in zona cardio.</li>
+    <li><b>Punteggio del sonno</b>: il punteggio dell'app Fitbit non è disponibile nella API, quindi un modello proprio ne ricostruisce la struttura (durata, fasi, irrequietezza, risvegli) ed è tarato sui punteggi dell'app con i minimi quadrati non negativi. Errore medio di circa 2 punti su notti mai viste.</li>
+    <li><b>Correzioni</b>: se il Fitbit classifica male un allenamento, lo si corregge nell'app Google Health e la modifica arriva da sola su Notion e sul foglio.</li>
+  </ul>
+
+  <h2>Come è fatto</h2>
+  <ul>
+    <li>Python, gestito con <code>uv</code>; client REST per Google Health API, Notion API e Google Sheets API, con paginazione e retry con backoff esponenziale.</li>
+    <li>Scritture idempotenti: si aggiorna solo ciò che è cambiato.</li>
+    <li>Automazione giornaliera con GitHub Actions; chiavi nei GitHub Secrets; log senza dati personali.</li>
+    <li>Oltre 70 test automatici su dati sintetici, eseguiti a ogni modifica.</li>
+  </ul>
+
+  <h2>Privacy</h2>
+  <p>È un'applicazione per uso personale: legge solo i dati dell'account del suo autore, in sola lettura, e non li condivide con nessuno. I dettagli sono nell'<a href="privacy.html">informativa privacy</a>.</p>
+
+  <footer>
+    Realizzato da <a href="https://github.com/Mitch1m">Mitch1m</a> · <a href="privacy.html">Informativa privacy</a>
+  </footer>
+</main>
+</body>
+</html>
